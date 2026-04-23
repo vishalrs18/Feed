@@ -21,7 +21,7 @@ interface UserState {
 
 export const userSignUp = createAsyncThunk(
   "users/userSignUp",
-  async ({ name, username, password }: User) => {
+  async ({ name, username, password }: Omit<User, "userId">) => {
     console.log({ name, username, password }, "__payload");
     return new Promise<Omit<User, "userId">>((resolve) => {
       setTimeout(() => {

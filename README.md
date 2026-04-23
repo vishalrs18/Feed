@@ -1,73 +1,75 @@
-# React + TypeScript + Vite
+# Feed
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A social feed application built with React, TypeScript, and Redux Toolkit. Users can sign up, log in, create posts, explore posts from other users, and interact with comments.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Authentication** — Sign up and log in with username/password. Auth state is persisted in Redux with pending/error states.
+- **My Posts** — Logged-in users can create, edit, and delete their own posts. Post owners can also edit and delete comments on their posts.
+- **Explore** — Browse posts from other users and post comments on them.
+- **Secure routing** — Pages are protected via a `secureRoute` HOC that redirects unauthenticated users to `/auth`.
+- **Async state tracking** — All API operations (creating, updating, deleting) have dedicated loading and error states shown in the UI.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Layer            | Technology                      |
+| ---------------- | ------------------------------- |
+| UI               | React 19, TypeScript            |
+| Styling          | Tailwind CSS v4                 |
+| State management | Redux Toolkit, React Redux      |
+| Routing          | React Router v7                 |
+| API              | JSONPlaceholder (mock REST API) |
+| Build tool       | Vite                            |
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/
+│   ├── atoms/        # Base elements: Button, Label, FormInput
+│   ├── molecules/    # Composed components: Form, FormInput
+│   ├── organisms/    # Layout-level components
+│   ├── pages/        # Route-level pages: Home, Auth, Explore, MyPosts
+│   └── templates/    # PageLayout with shared header/nav
+├── hoc/
+│   └── SecureRoute.tsx   # Auth guard HOC
+├── store/
+│   ├── AuthSlice.ts      # Auth state: isAuthenticated, user, userId
+│   ├── UsersSlice.ts     # Registered users list
+│   ├── PostsSlice.ts     # Posts + comments CRUD with async thunks
+│   └── store.ts          # RootState, AppDispatch exports
+├── types/
+│   └── sharedTypes.ts    # Shared interfaces: Post, Comment, AuthType
+└── utils/
+    ├── fetchWrapper.ts   # Fetch abstraction returning [data, error]
+    └── postModals.ts     # All API calls for posts and comments
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# Install dependencies
+npm install
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Start dev server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+
+# Lint
+npm run lint
 ```
+
+## Routes
+
+| Path                | Component                      | Protected |
+| ------------------- | ------------------------------ | --------- |
+| `/`                 | Home (My Posts / Explore tabs) | Yes       |
+| `/auth?mode=login`  | Auth — Login                   | No        |
+| `/auth?mode=signup` | Auth — Sign Up                 | No        |
+| `/profile`          | Profile                        | Yes       |
+| `/about`            | About                          | No        |

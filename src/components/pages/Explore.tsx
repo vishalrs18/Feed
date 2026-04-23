@@ -43,7 +43,9 @@ const Explore = () => {
     if (!comment) return;
     setCommentingOnPostId(postId);
     try {
-      await dispatch(postComment({ postId, userId: safeUserId, comment })).unwrap();
+      await dispatch(
+        postComment({ postId, userId: safeUserId, comment }),
+      ).unwrap();
       setCommentInputs((prev) => ({ ...prev, [postId]: "" }));
       setExpandedComments((prev) => ({ ...prev, [postId]: true }));
     } catch {

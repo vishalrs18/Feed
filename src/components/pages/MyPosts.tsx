@@ -83,7 +83,11 @@ const MyPosts = () => {
     if (!validatePostForm()) return;
     if (postForm?.mode === "create") {
       await dispatch(
-        addPost({ title: postFormData.title, body: postFormData.body, userId: safeUserId }),
+        addPost({
+          title: postFormData.title,
+          body: postFormData.body,
+          userId: safeUserId,
+        }),
       ).unwrap();
     } else if (postForm?.mode === "edit") {
       await dispatch(

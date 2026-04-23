@@ -1,4 +1,3 @@
-import React from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import type { RootState } from "../../store/store";
 import { useDispatch, useSelector } from "react-redux";

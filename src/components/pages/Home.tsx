@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { secureRoute } from "../../hoc/SecureRoute";
 import { Button } from "../atoms/Button";
 import MyPosts from "./MyPosts";

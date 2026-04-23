@@ -7,7 +7,7 @@ import { users, userSignUp } from "../../store/UsersSlice";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import type { AuthType } from "../../types/sharedTypes";
 import { isValidUser } from "../../store/AuthSlice";
-import type { RootState } from "../../store/store";
+import type { RootState, AppDispatch } from "../../store/store";
 type ErrorType = Record<string, string>;
 
 const Auth = () => {
@@ -31,7 +31,7 @@ const Auth = () => {
   } = useSelector((state: RootState) => state.auth);
 
   useEffect(() => {
-    let timer: NodeJS.Timeout;
+    let timer: ReturnType<typeof setTimeout>;
     if (isAuthenticated) {
       timer = setTimeout(() => {
         navigate("/");
@@ -57,7 +57,7 @@ const Auth = () => {
   } else {
     authMode = "login";
   }
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   const reset = () => {
     setName("");
